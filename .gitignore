@@ -16,6 +16,7 @@
 **/data/sft/
 **/data/sft_v2/
 **/data/dpo/
+**/data/feedback/
 
 # raw model generations (big) — the summaries next to them are kept
 **/data/eval/results/**/predictions.jsonl
