@@ -82,7 +82,7 @@ The cleaning step drops the bad rows and builds a split with **0 leaked queries 
 |---|---|---|
 | 1. Data | `1_Data_extraction/01_Data_cleaning` | Clean and validate xLAM-60k; EDA |
 | 2. Model selection | `2_Model_selection_eval/02_model_selection`, `03_baseline_eval` | Compare Qwen2.5-0.5B, SmolLM2-360M and Gemma3-270M; baseline eval |
-| 3. SFT data | `3_Data_Preperation_SFT/04_SFT_Data_Preperation_with_qwen_format` | Qwen chat format, leakage-free splits |
+| 3. SFT data | `3_Data_Preparation_SFT/04_SFT_Data_Preparation_with_qwen_format` | Qwen chat format, leakage-free splits |
 | 4. SFT | `4_Sft_Training/04_sft_training` | QLoRA (Unsloth) → merged SFT model |
 | 5. DPO | `5_DPO_Training/06_dpo_data` → `08_dpo_training` → `09_eval_base_sft_dpo` | On-policy preference pairs, DPO training, 3-way eval |
 | 6. Export | `6_Model_export/export_{huggingface,ollama}_{sft,dpo}` | HF Hub upload; GGUF q8_0 → Ollama |
@@ -114,8 +114,8 @@ python -m serverv2.ui                    # optional chat UI
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `ci-cd.yml` | every push / PR | **Lint** (ruff) → **48 tests** on Python 3.10–3.12 → **repo hygiene** (no weights, `.env`, tokens or files >10 MB) → **Docker build + container health check** → on `main`/tags, **push the gateway image to GHCR** |
-| `model-eval.yml` | manual / on release | Pulls the published model from HF and runs a **CPU smoke eval** with the same prompt, generation and scorer as the notebooks. Fails if exact match or abstention drops below 65% or "Tell me a joke" triggers a tool. |
+| `ci_cd.yml` | every push / PR | **Lint** (ruff) → **48 tests** on Python 3.10–3.12 → **repo hygiene** (no weights, `.env`, tokens or files >10 MB) → **Docker build + container health check** → on `main`/tags, **push the gateway image to GHCR** |
+| `model.yml` | manual / on release | Pulls the published model from HF and runs a **CPU smoke eval** with the same prompt, generation and scorer as the notebooks. Fails if exact match or abstention drops below 65% or "Tell me a joke" triggers a tool. |
 
 What the tests cover:
 - the scorer that produced every number above
@@ -126,7 +126,7 @@ What the tests cover:
 
 ```bash
 pip install -r requirements-dev.txt && pytest       # run locally
-docker run -p 8100:8100 -e VLLM_URL=http://host.docker.internal:8000/v1 ghcr.io/swapnilgeu/toolcaller-slm-gateway
+docker run -p 8100:8100 -e VLLM_URL=http://host.docker.internal:8000/v1 ghcr.io/swapnils-15/toolcaller-slm-gateway
 ```
 
 ## Repo layout

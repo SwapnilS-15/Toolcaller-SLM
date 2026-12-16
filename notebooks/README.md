@@ -7,7 +7,8 @@ Run the stages in order. Each stage folder keeps its own `data/` (reports and ev
 | **1** | `1_Data_extraction/01_Data_cleaning` | xLAM-60k → 58,620 clean examples (97.7% kept); leakage-free splits; `data/reports/cleaning_report.json` |
 | **2** | `2_Model_selection_eval/02_model_selection` | Qwen2.5-0.5B vs SmolLM2-360M vs Gemma3-270M → Qwen picked (53% vs 1.7% vs 0.6% zero-shot exact match) |
 | | `2_Model_selection_eval/03_baseline_eval` | Base-model scores on the frozen test set (n=2,929) |
-| **3** | `3_Data_Preperation_SFT/04_SFT_Data_Preperation_with_qwen_format` | Chat-formatted SFT data plus abstention examples |
+| **3** | `3_Data_Preparation_SFT/04_SFT_Data_Preparation_with_qwen_format` | Chat-formatted SFT data plus abstention examples |
+| | `3_Data_Preparation_SFT/SFT_Data_Preparation` | Earlier version (before abstention examples); kept for reference, not used for the reported results |
 | **4** | `4_Sft_Training/04_sft_training` | QLoRA SFT (Unsloth) → merged SFT model + eval |
 | | `4_Sft_Training/05_sft_training_optimized` | Optimized config, designed but not run |
 | **5** | `5_DPO_Training/06_dpo_data` | 1,753 on-policy preference pairs (mistake / abstain / balance) |
