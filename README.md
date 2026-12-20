@@ -135,7 +135,6 @@ docker run -p 8100:8100 -e VLLM_URL=http://host.docker.internal:8000/v1 ghcr.io/
 |---|---|
 | [`notebooks/`](notebooks) | Numbered pipeline stages 1–6, each with its own `data/` and `outputs/` |
 | [`src/`](src) | Shared prompt, generation and scoring code, so every model is judged identically |
-| [`server/`](server) | v1 gateway: tool calls only (SFT model) |
 | [`serverv2/`](serverv2) | v2 gateway: tool calls + general-chat fallback (DPO model) |
 | [`tests/`](tests) · `scripts/` | Test suite, model smoke eval, repo hygiene check |
 | `assets/` | README figures |

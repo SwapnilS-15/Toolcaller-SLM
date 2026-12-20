@@ -4,8 +4,8 @@ serverv2/guardrails.py, tracing -> serverv2/tracing.py. v2 = tool calling + gene
 Run from the repo root (serve env), with the DPO model in vLLM (~/start_dpo_vllm.sh):
     uvicorn serverv2.gateway:app --port 8100 --reload
 Optional env vars: VLLM_MODEL (default dpo-toolcaller), OLLAMA_MODEL, CHAT_ENABLED=0 (old canned reply).
-Docs: http://localhost:9000/docs     Graph diagram: http://localhost:9000/graph
-Langfuse keys go in a .env file in the repo root (see server/.env.example).
+Docs: http://localhost:8100/docs     Graph diagram: http://localhost:8100/graph
+Langfuse keys go in a .env file in the repo root (see .env.example).
 """
 try:
     from dotenv import load_dotenv

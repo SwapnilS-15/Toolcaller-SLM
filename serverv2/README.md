@@ -416,4 +416,4 @@ docker run -p 8100:8100 --env-file .env -e VLLM_URL=http://host.docker.internal:
 ```
 The model server still runs separately (vLLM/Ollama on your PC). Then start the UI as in section 4.
 
-`server/` (v1, SFT model, tool calls only) is unchanged and still works; see [`../server/README.md`](../server/README.md).
+The v1 gateway (SFT model, tool calls only) has been retired from the repo; it's still in the git history.

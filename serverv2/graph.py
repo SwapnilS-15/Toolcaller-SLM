@@ -1,10 +1,10 @@
 """Gateway graph v2: tool calling + general chat (SFT + DPO model).
 
-What changed vs server/graph.py: the DPO model answers [] when no tool fits (82% on the
-frozen abstain set, notebook 10), so [] is now a reliable "this is not a tool request" signal.
+What changed vs the v1 gateway (SFT model, now retired): the DPO model answers [] when no tool fits (82% on the
+frozen abstain set, notebook 09), so [] is now a reliable "this is not a tool request" signal.
 Instead of a canned "I can only do weather/currency/..." reply, those requests go to
 general_chat: the SAME model, called WITHOUT the tool system prompt, answers as a normal
-assistant (0% tool-JSON leakage on 50 everyday prompts in notebook 10).
+assistant (0% tool-JSON leakage on 50 everyday prompts in notebook 09).
 Set CHAT_ENABLED=0 to get the old canned reply back.
 
    START

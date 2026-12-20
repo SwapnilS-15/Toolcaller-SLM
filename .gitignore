@@ -87,6 +87,7 @@ dist/
 # ---------------------------------------------------------------------
 .env
 .env.*
+!.env.example
 *.env
 .venv/
 venv/
@@ -116,3 +117,6 @@ third_party/
 
 # smoke-test runs (tiny dry runs of the real notebooks)
 **/*_smoke/
+
+# Archived local-only material: old notebooks, the retired v1 gateway (still in git history)
+_archive/
